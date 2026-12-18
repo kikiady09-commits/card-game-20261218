@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigil Tide — Duel of the Drowned Court</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar">
+    <div id="brand">
+      <div id="brand-mark">≈</div>
+      <div>
+        <h1>SIGIL&nbsp;TIDE</h1>
+        <p>Duel of the Drowned Court</p>
+      </div>
+    </div>
+
+    <section class="duelist enemy">
+      <div class="duelist-head">
+        <div class="portrait enemy-portrait">♛</div>
+        <div class="duelist-name">
+          <strong>Admiral Vess</strong>
+          <span id="enemy-sub">Keeper of the Sunken Bell</span>
+        </div>
+        <div class="hp-num" id="enemy-hp-num">30</div>
+      </div>
+      <div class="hp-bar"><div class="hp-fill enemy-fill" id="enemy-hp-fill"></div><span class="hp-label" id="enemy-hp-label">HULL 30 / 30</span></div>
+      <div class="duelist-meta">
+        <span>Deck <b id="enemy-deck">15</b></span>
+        <span>Hand <b id="enemy-hand-count">5</b></span>
+        <span>Tide <b id="enemy-tide">3</b></span>
+      </div>
+    </section>
+
+    <div id="round-banner">
+      <span id="round-label">ROUND 1</span>
+      <span id="phase-label">Your deploy</span>
+    </div>
+
+    <section class="duelist hero">
+      <div class="duelist-head">
+        <div class="portrait hero-portrait">⚓</div>
+        <div class="duelist-name">
+          <strong>You — Tidecaller</strong>
+          <span id="hero-sub">Challenger of the Court</span>
+        </div>
+        <div class="hp-num" id="hero-hp-num">30</div>
+      </div>
+      <div class="hp-bar"><div class="hp-fill hero-fill" id="hero-hp-fill"></div><span class="hp-label" id="hero-hp-label">HULL 30 / 30</span></div>
+      <div class="duelist-meta">
+        <span>Deck <b id="hero-deck">15</b></span>
+        <span>Hand <b id="hero-hand-count">5</b></span>
+        <span>Damage <b id="hero-damage">0</b></span>
+      </div>
+      <div id="tide-row">
+        <span id="tide-label">TIDE</span>
+        <div id="tide-orbs"></div>
+        <span id="tide-num">3 / 3</span>
+      </div>
+    </section>
+
+    <button id="end-turn" type="button">★&nbsp; END TURN — CLASH</button>
+    <div id="hint">Pick a glowing card, then click a lane.<br>Keys: <b>1–7</b> select · <b>Q W E</b> lane · <b>Space</b> clash · <b>M</b> mute</div>
+
+    <section id="log-box">
+      <h2>⚓ Captain's Log</h2>
+      <ul id="log"></ul>
+    </section>
+  </aside>
+
+  <!-- ============ TABLE ============ -->
+  <main id="table">
+    <div id="enemy-hand-row">
+      <span class="row-tag">Admiral's hand</span>
+      <div id="enemy-hand"></div>
+      <span class="row-tag right" id="enemy-intent">Vess is watching…</span>
+    </div>
+
+    <div class="lanes" id="enemy-lanes"></div>
+
+    <div id="clash-line">
+      <span class="clash-rule"></span>
+      <span id="clash-label">— the clash line —</span>
+      <span class="clash-rule"></span>
+    </div>
+
+    <div class="lanes" id="hero-lanes"></div>
+
+    <div id="hero-hand-row">
+      <span class="row-tag">Your hand</span>
+      <div id="hero-hand"></div>
+    </div>
+  </main>
+
+  <!-- ============ TITLE ============ -->
+  <div id="title-screen" class="overlay">
+    <div class="title-inner">
+      <div class="title-kicker">≈ &nbsp;A CARD DUEL IN THREE LANES&nbsp; ≈</div>
+      <h1 class="title-name">SIGIL TIDE</h1>
+      <p class="title-sub">Duel of the Drowned Court</p>
+      <div id="title-fan"></div>
+      <p class="title-story">The Sunken Bell tolls for a new keeper. Spend your <b>Tide</b>, deploy champions
+        into three lanes, then call the <b>Clash</b> — unopposed champions strike the enemy hull.
+        Sink Admiral Vess from <b>30 hull</b> to zero before she sinks you.</p>
+      <div class="title-houses">
+        <span class="house-chip tide">≈ Tide — heal &amp; flow</span>
+        <span class="house-chip ember">▲ Ember — burst damage</span>
+        <span class="house-chip thorn">♣ Thorn — tough guards</span>
+        <span class="house-chip star">★ Star — swift &amp; rally</span>
+      </div>
+      <button id="play-btn" type="button">⚓&nbsp; BEGIN THE DUEL</button>
+      <p class="title-keys">Mouse: click a card, click a lane · Keyboard: 1–7 select, Q/W/E deploy, Space to clash</p>
+    </div>
+  </div>
+
+  <!-- ============ END ============ -->
+  <div id="end-screen" class="overlay hidden">
+    <div class="end-inner">
+      <div id="end-glyph">♛</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p id="end-story"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">↻&nbsp; DUEL AGAIN</button>
+      <p class="title-keys">or press <b>R</b></p>
+    </div>
+  </div>
+
+  <div id="floaters"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
